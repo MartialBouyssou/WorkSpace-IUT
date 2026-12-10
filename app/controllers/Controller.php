@@ -35,7 +35,7 @@ abstract class Controller
     protected function exigerConnexion(): void
     {
         if (!$this->estConnecte()) {
-            $_SESSION['message'] = ['danger' => 'Veuillez vous connecter.'];
+            $_SESSION['message'] = ['danger' => 'Connectez-vous mon seigneur !'];
             $this->redirect('index.php?c=Auth&a=login');
         }
     }

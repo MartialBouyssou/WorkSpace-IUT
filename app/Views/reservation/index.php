@@ -1,7 +1,9 @@
 <h1>Réserver un espace</h1>
+
 <?php foreach ($errors as $erreur) : ?>
     <div class="alert alert-danger"><?= h($erreur) ?></div>
 <?php endforeach; ?>
+
 <div id="erreurs-js" class="alert alert-danger d-none"></div>
 <form action="index.php?c=Reservation&a=enregistrer" method="post" id="form-reservation">
     <div class="mb-3">
@@ -43,6 +45,7 @@
             <label class="form-check-label" for="opt-cafe">Café (+3 €/h)</label>
         </div>
     </div>
+
     <p class="fs-5">Total estimé : <strong id="prix-total">0,00 € TTC</strong></p>
     <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
 </form>

@@ -1,4 +1,5 @@
 <h1>Nos espaces</h1>
+
 <div class="row mb-4">
     <div class="col-md-6">
         <label for="filtre-capacite" class="form-label">
@@ -14,6 +15,7 @@
             min="1" max="<?= h($maxTarif) ?>" value="<?= h($maxTarif) ?>">
     </div>
 </div>
+
 <div class="row" id="liste-espaces">
     <?php foreach ($espaces as $espace) : ?>
         <div class="col-md-4 mb-3 espace-card"
@@ -34,4 +36,5 @@
         </div>
     <?php endforeach; ?>
 </div>
-<p id="aucun-espace" class="text-muted d-none">Aucun espace ne correspond à vos critères.</p>
+
+<p id="aucun-espace" class="text-muted d-none">Aucun espace ne correspond à vos critères, bien trop élevés.</p>

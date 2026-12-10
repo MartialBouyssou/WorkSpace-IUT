@@ -26,4 +26,4 @@
         <?php endforeach; ?>
     </tbody>
 </table>
-<p id="aucune-reservation" class="text-muted <?= $reservations ? 'd-none' : '' ?>">Aucune réservation.</p>
+<p id="aucune-reservation" class="text-muted <?= $reservations ? 'd-none' : '' ?>">Aucune réservation à votre nom.</p>

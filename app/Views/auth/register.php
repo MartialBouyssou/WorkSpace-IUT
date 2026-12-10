@@ -14,7 +14,7 @@
         <input type="email" class="form-control" name="email" id="email" value="<?= h($old['email']) ?>" required>
     </div>
     <div class="mb-3">
-        <label for="password" class="form-label">Mot de passe (6 caractères min.)</label>
+        <label for="password" class="form-label">Mot de passe (6 carac min.)</label>
         <input type="password" class="form-control" name="password" id="password" required>
     </div>
     <button type="submit" class="btn btn-primary">S'inscrire</button>

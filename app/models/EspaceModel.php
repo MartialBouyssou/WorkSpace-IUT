@@ -23,6 +23,7 @@ class EspaceModel
     {
         $stmt = $this->pdo->prepare('SELECT * FROM espaces WHERE id = :id');
         $stmt->execute([':id' => $id]);
+
         return $stmt->fetch();
     }
 }

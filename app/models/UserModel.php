@@ -18,6 +18,7 @@ class UserModel
     {
         $stmt = $this->pdo->prepare('SELECT * FROM users WHERE email = :email');
         $stmt->execute([':email' => $email]);
+
         return $stmt->fetch();
     }
 
@@ -27,6 +28,7 @@ class UserModel
             'INSERT INTO users (nom, email, password) VALUES (:nom, :email, :password)'
         );
         $stmt->execute([':nom' => $nom, ':email' => $email, ':password' => $hash]);
+
         return (int) $this->pdo->lastInsertId();
     }
 }

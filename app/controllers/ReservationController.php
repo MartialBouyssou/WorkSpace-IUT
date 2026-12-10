@@ -24,12 +24,15 @@ class ReservationController extends Controller
     private function calculerPrix(float $tarif, int $duree, array $options): float
     {
         $total = $tarif * $duree;
+
         if (in_array('ecran', $options, true)) {
             $total += self::PRIX_ECRAN;
         }
+
         if (in_array('cafe', $options, true)) {
             $total += self::PRIX_CAFE * $duree;
         }
+
         return round($total * self::TVA, 2);
     }
 
@@ -46,30 +49,38 @@ class ReservationController extends Controller
     public function enregistrer(): void
     {
         $this->exigerConnexion();
+
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->redirect('index.php?c=Reservation&a=nouvelle');
         }
+
         $espaceId = (int) ($_POST['espace_id'] ?? 0);
         $date = $_POST['date_reservation'] ?? '';
         $duree = (int) ($_POST['duree'] ?? 0);
         $options = array_values(array_intersect((array) ($_POST['options'] ?? []), ['ecran', 'cafe']));
         $errors = [];
         $espace = $this->espaces->find($espaceId);
+
         if (!$espace) {
             $errors[] = 'Espace inconnu.';
         }
+
         $d = DateTime::createFromFormat('Y-m-d', $date);
+
         if (!$d || $d->format('Y-m-d') !== $date) {
             $errors[] = 'Date invalide.';
         } elseif ($date <= date('Y-m-d')) {
-            $errors[] = 'La date doit être dans le futur.';
+            $errors[] = "Le passé n'appartient pas à l'avenir.";
         }
+
         if ($duree < 1 || $duree > 8) {
-            $errors[] = 'La durée doit être comprise entre 1 et 8 heures.';
+            $errors[] = "Pouruoi travailler moins de 1h, faignasse ! Et pourquoi plus de 8h, SALE MONSTRE.";
         }
+
         if (!$errors && !$this->reservations->estDisponible($espaceId, $date)) {
-            $errors[] = 'Cet espace est déjà réservé à cette date.';
+            $errors[] = "Cet espace est déjà occupé par un seigneur tierce. La prochaine fois prenez s'y vous à l'avance pour vos conquêtes.";
         }
+
         if (!$errors) {
             try {
                 $prix = $this->calculerPrix((float) $espace['tarif_horaire'], $duree, $options);
@@ -81,11 +92,12 @@ class ReservationController extends Controller
                     implode(',', $options),
                     $prix
                 );
+
                 $montant = number_format($prix, 2, ',', ' ');
-                $_SESSION['message'] = ['success' => "Réservation confirmée ($montant € TTC)."];
+                $_SESSION['message'] = ['success' => "Espace acquis pour l'humble montant de $montant € Toute taxe (royale) Comprise."];
                 $this->redirect('index.php?c=Reservation&a=mes');
             } catch (PDOException $e) {
-                $errors[] = 'Cet espace vient d\'être réservé par quelqu\'un d\'autre.';
+                $errors[] = "Cet espace a déjà été conquis, à l'instant, par un seigneur tierce. La prochaine fois prenez s'y vous à l'avance pour vos conquêtes.";
             }
         }
         $this->render('reservation/index', [
@@ -109,7 +121,7 @@ class ReservationController extends Controller
         $date = $_GET['date'] ?? '';
         $d = DateTime::createFromFormat('Y-m-d', $date);
         if (!$espaceId || !$d || $d->format('Y-m-d') !== $date) {
-            $this->json(['erreur' => 'Paramètres invalides'], 400);
+            $this->json(['erreur' => 'Fichtre, les paramètres sont invalides'], 400);
         }
         $this->json(['disponible' => $this->reservations->estDisponible($espaceId, $date)]);
     }
@@ -124,6 +136,6 @@ class ReservationController extends Controller
         if ($this->reservations->deleteOwned($id, (int) $_SESSION['user_id'])) {
             $this->json(['success' => true]);
         }
-        $this->json(['success' => false, 'erreur' => 'Réservation introuvable ou non autorisée'], 403);
+        $this->json(['success' => false, 'erreur' => "Peut être n'avez vous point les permissions, gueu, ou peut être que l'espace n'existe pas."], 403);
     }
 }

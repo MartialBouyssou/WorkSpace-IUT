@@ -8,6 +8,7 @@ use PDO;
 class ReservationModel
 {
     private PDO $pdo;
+
     public function __construct()
     {
         $this->pdo = Database::getConnection();
@@ -20,6 +21,7 @@ class ReservationModel
             WHERE espace_id = :espace AND date_reservation = :date'
         );
         $stmt->execute([':espace' => $espaceId, ':date' => $date]);
+
         return (int) $stmt->fetchColumn() === 0;
     }
 
@@ -29,6 +31,7 @@ class ReservationModel
             'INSERT INTO reservations (espace_id, utilisateur_id, date_reservation, duree, options, prix_total)
             VALUES (:espace, :user, :date, :duree, :options, :prix)'
         );
+
         $stmt->execute([
             ':espace' => $espaceId,
             ':user' => $userId,
@@ -37,6 +40,7 @@ class ReservationModel
             ':options' => $options,
             ':prix' => $prix,
         ]);
+
         return (int) $this->pdo->lastInsertId();
     }
 
@@ -49,6 +53,7 @@ class ReservationModel
             WHERE r.utilisateur_id = :user
             ORDER BY r.date_reservation DESC'
         );
+
         $stmt->execute([':user' => $userId]);
         return $stmt->fetchAll();
     }
@@ -59,6 +64,7 @@ class ReservationModel
             'DELETE FROM reservations WHERE id = :id AND utilisateur_id = :user'
         );
         $stmt->execute([':id' => $id, ':user' => $userId]);
+
         return $stmt->rowCount() > 0;
     }
 }
