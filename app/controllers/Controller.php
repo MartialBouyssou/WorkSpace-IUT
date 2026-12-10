@@ -8,9 +8,9 @@ abstract class Controller
     protected function render(string $vue, array $data = []): void
     {
         extract($data);
-        require __DIR__ . '/../views/layout/header.php';
+        require __DIR__ . '/../views/header.php';
         require __DIR__ . '/../views/' . $vue . '.php';
-        require __DIR__ . '/../views/layout/footer.php';
+        require __DIR__ . '/../views/footer.php';
     }
 
     protected function json(array $data, int $code = 200): void

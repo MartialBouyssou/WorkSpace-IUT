@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS workspace_iut;
 USE workspace_iut;
 
 CREATE USER IF NOT EXISTS 'workspace_user'@'localhost'
-IDENTIFIED BY 'mdpSOLID!';
+IDENTIFIED WITH caching_sha2_password BY 'mdpSOLID!';
 
 GRANT ALL PRIVILEGES ON workspace_iut.*
 TO 'workspace_user'@'localhost';

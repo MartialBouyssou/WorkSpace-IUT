@@ -14,7 +14,7 @@ class Database
             try {
                 self::$pdo = new PDO(
                     'mysql:host=localhost;dbname=workspace_iut;charset=utf8mb4',
-                    'workspace_iut',
+                    'workspace_user',
                     'mdpSOLID!',
                     [
                         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
